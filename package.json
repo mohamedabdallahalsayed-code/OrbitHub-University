@@ -1,0 +1,22 @@
+{
+  "name": "orbithub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OrbitHub repository analysis and controlled branch previews",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.cjs",
+    "dev": "node --watch --env-file-if-exists=.env server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:e2e": "playwright test",
+    "test:cross": "playwright test --config=playwright.cross.config.cjs",
+    "typecheck": "tsc --noEmit --strict --lib es2022 --typeRoots ./node_modules/@types backend/contracts.d.ts tests/types/contracts.test.ts",
+    "build": "node scripts/build.cjs"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "typescript": "5.9.3"
+  }
+}

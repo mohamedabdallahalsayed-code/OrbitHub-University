@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrbitHub public profile identity",
+  "type": "object",
+  "required": ["languages", "primary", "direction", "observations", "checklist"],
+  "properties": {
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "count", "percent"],
+        "properties": {
+          "name": { "type": "string" },
+          "count": { "type": "integer", "minimum": 1 },
+          "percent": { "type": "number", "minimum": 0, "maximum": 100 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "primary": { "type": ["string", "null"] },
+    "direction": { "type": ["string", "null"] },
+    "observations": { "type": "integer", "minimum": 0 },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "passed", "suggestion"],
+        "properties": {
+          "item": { "type": "string" },
+          "passed": { "type": ["boolean", "null"] },
+          "suggestion": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
